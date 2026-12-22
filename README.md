@@ -55,6 +55,8 @@ npm start
 
 This will start the development server on http://localhost:3001.
 
+Accounts are saved in `server/users.json` (not committed). Set `USERS_FILE` to store them elsewhere, such as on a persistent disk when deployed.
+
 ### Play the Game
 - Open the game in your browser, and open another instance of the game in a separate incognito/private window or browser.
 - Two players take turns clicking on empty spaces to place their X or O.

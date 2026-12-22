@@ -13,7 +13,6 @@ function Login({setIsAuth, SERVER_URL}) {
             username, 
             password
         }).then(res => {
-            console.log(res.data);
             const {firstName, lastName, username, token, userId} = res.data;
             cookies.set("token", token);
             cookies.set("userId", userId);
@@ -22,8 +21,7 @@ function Login({setIsAuth, SERVER_URL}) {
             cookies.set("lastName", lastName);
             setIsAuth(true);
         }).catch((error) => {
-            console.error(error);
-            alert("Server is unreachable");
+            alert(error.response?.data?.message || "Server is unreachable");
         });
     };
     return (

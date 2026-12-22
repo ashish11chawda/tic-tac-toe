@@ -7,15 +7,15 @@ function SignUp({setIsAuth, SERVER_URL}) {
     const [user, setUser] = useState(null);
     const signUp = () => {
         Axios.post(`${SERVER_URL}/signup`, user).then(res => {
-            console.log(res.data);
-            const {token, userId, firstName, lastName, username, hashedPassword} = res.data;
+            const {token, userId, firstName, lastName, username} = res.data;
             cookies.set("token", token);
             cookies.set("firstName", firstName);
             cookies.set("lastName", lastName);
             cookies.set("username", username);
             cookies.set("userId", userId);
-            cookies.set("hashedPassword", hashedPassword);
             setIsAuth(true);
+        }).catch((error) => {
+            alert(error.response?.data?.message || "Server is unreachable");
         });
     };
   return (
