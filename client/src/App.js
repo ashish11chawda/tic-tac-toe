@@ -13,6 +13,8 @@ function App() {
   const api_key = process.env.REACT_APP_API_KEY;
   const client = StreamChat.getInstance(api_key);
   const cookies = new Cookies();
+  // Older versions stored the password hash here; clear it from existing browsers.
+  cookies.remove("hashedPassword");
   const token = cookies.get("token");
   const [isAuth, setIsAuth] = useState(false);
   const SERVER_URL = process.env.REACT_APP_SERVER_URL;
@@ -23,7 +25,6 @@ function App() {
     cookies.remove("lastName");
     cookies.remove("username");
     cookies.remove("userId");
-    cookies.remove("hashedPassword");
     client.disconnectUser();
     setIsAuth(false);
   };
@@ -34,7 +35,6 @@ function App() {
       name: cookies.get("username"),
       firstName: cookies.get("firstName"),
       lastName: cookies.get("lastName"),
-      hashedPassword: cookies.get("hashedPassword"),
     }, token)
     .then((user) => {
       setIsAuth(true);

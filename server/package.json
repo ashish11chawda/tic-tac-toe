@@ -8,6 +8,11 @@
     "start": "node index.js",
     "startDev": "nodemon index.js"
   },
+  "nodemonConfig": {
+    "ignore": [
+      "users.json"
+    ]
+  },
   "author": "",
   "license": "ISC",
   "dependencies": {
